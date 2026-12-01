@@ -11,6 +11,7 @@ tags:
 author: Yuchan
 type: Mindful Makers project
 organization: Mindful Makers
+location: Cambridge, MA
 comments: true
 ---
 
