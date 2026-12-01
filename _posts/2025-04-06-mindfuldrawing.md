@@ -1,4 +1,5 @@
 ---
+published: false  # hidden from the site; set to true to show again
 layout: post
 title: Mindful Drawing in Buddhism Retreat
 image: /assets/images/mdcover.jpg

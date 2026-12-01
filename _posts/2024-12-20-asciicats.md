@@ -1,4 +1,5 @@
 ---
+published: false  # hidden from the site; set to true to show again
 layout: post
 title: Honeypot and ASCII Cats
 image: /assets/images/noodle.jpg
