@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Emotion Decoder - Understanding Emotions Through Data
-image: https://assets.openbase.cloud/media/project_screenshots/Zero_results_Reo1Ypn.png
+image: https://assets.openbase.cloud/media/project_screenshots/Zero_onboarding_o9999Jn.png
 tags:
   - emotion detection
   - biometrics
