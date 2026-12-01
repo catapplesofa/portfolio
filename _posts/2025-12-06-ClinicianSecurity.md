@@ -22,4 +22,4 @@ In this research, I conducted the qualitative coding of 303 surveys in which cli
 Through this research, we identified which types of medical device disruptions have the greatest impact on patient care. We also clarified the hierarchy of CIA (confidentiality, integrity, availability) violations and examined the current actions and backup strategies clinicians use when these violations occur. Finally, we recognized opportunities to strengthen clinicians’ security education and to improve communication between information security teams and clinical staff.
 
 ## Outcome
-The paper has just been conditionally accepted by USENIX Security 2026.
+The paper has been published at USENIX Security 2026: [Read the paper](https://www.usenix.org/conference/usenixsecurity26/presentation/thompson)
