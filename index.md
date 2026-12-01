@@ -2,4 +2,4 @@
 layout: home
 ---
 # 你 好
-Yuchan is an undergraduate student pursuing a Computer Science major and a Japanese minor at Tufts University. She explores Buddhism as president of the Tufts Buddhism Mindfulness Sangha. She studies Chinese ink painting with Mr Cui in Shanghai, China. She is interested in designing and developing products that better align with human well-being and usability, blending her interest in art, mindfulness, and technology.
+Yuchan graduated from Tufts University in 2026 with a B.S. in Computer Science and a minor in Japanese. With a background in AI engineering, over a decade of artistic practice, and active involvement in Buddhist communities, she is interested in building technology that meaningfully improves everyday life. From AI agents that take over repetitive tasks to digital spaces that make mindful living more accessible, she hopes to bring together machine learning, design, and cultural understanding to create thoughtful, human-centered products that help people navigate an increasingly complex world.
