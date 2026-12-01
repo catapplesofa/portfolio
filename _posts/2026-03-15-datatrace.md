@@ -20,6 +20,8 @@ Time: March 2026
 
 DataTrace is a privacy-data retrieval skill built on Codex CLI that helps users see what personal data companies store about them. By retrieving and reviewing their own information, users can reflect on their digital habits and data sharing, gain more control over it, and become more intentional about how they interact with technology and online platforms.
 
+The team: [Gabriel Montague](https://github.com/montaguegabe) and me.
+
 ## My Role
 I worked on the project's marketing website: I updated the site, set up its GitHub Pages deployment workflow, and wrote the README, including the Codex CLI installation steps.
 
