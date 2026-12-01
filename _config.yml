@@ -16,9 +16,7 @@ color: "#13ccf9"
 #   shortname: example-com
 #
 rrss:
-  email: "angela10547@163.com"
-  telegram: "https://t.me/"
-  discord: "https://discord.com/"
+  email: "mailto:angela10547@163.com"
   linkedin: "https://www.linkedin.com/in/angela-yan-1a40a92b0/"
 
 header_pages:
