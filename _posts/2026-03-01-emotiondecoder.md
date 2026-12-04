@@ -46,4 +46,6 @@ The team's second MVP classifies emotional state from biometric sensor data (WES
 
 ## Outcome
 Emotion Decoder was showcased as a Mindful Makers creation.  
-[View source code](https://github.com/catapplesofa/emotiondecoder)
+[Try it live](https://catapplesofa.github.io/emotiondecoder/) · [View source code](https://github.com/catapplesofa/emotiondecoder)
+
+The live demo runs entirely in your browser, so your words never leave your device. The first visit downloads a small model (about 96 MB).
