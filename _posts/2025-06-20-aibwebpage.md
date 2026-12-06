@@ -1,4 +1,5 @@
 ---
+published: false  # hidden from the site; set to true to show again
 layout: post
 title: The Verse Game Arcade Webpage
 image: /assets/images/aibcover.jpg
