@@ -65,13 +65,13 @@ As a next step, I asked: how accurate is the app, and why does it fail?
 I created 208 behavior descriptions labeled with the patterns behind them, plus a labeling guide that defines each pattern and how it differs from its neighbors. They're split into a development set for choosing settings and a test set checked only once, so the results aren't tuned to the test.
 - Comparing approaches  
 I built an experiment harness that runs in a free Colab notebook. It compares random and keyword baselines, four zero-shot models, sentence embeddings and LLM prompting on the same metrics, with bootstrap confidence intervals.
-- Subtracting biases
+- Subtracting biases  
 Zero-shot models favor some labels whatever the text: BART rated *avoidance coping* highly even for "I bought groceries on the way home." Subtracting each label's usual score on everyday sentences raised BART's top-3 accuracy from 45% to 71%, with no labeled data needed. The app now uses this correction and shows a ranked top 3 instead of misleading percentages.
 - Error analysis  
 Reading every miss, I found that most errors come from the labels rather than the models. A catch-all label defined by exclusion can't work for a zero-shot model, and models label the visible reaction rather than the hidden driver: "I ghosted the recruiter right after they said I was their top candidate" comes back as *withdrawal*, not *self-sabotage*.
 - LLM comparison  
 An open 4B-parameter LLM (Qwen3) prompted with my labeling guide reached 54% top-1 and 76% top-3 accuracy, gaining the highest score on first guess. The same model with one-line definitions scored 10 points lower on top-3, so better label definitions mattered more than a bigger model.
-- Limitations 
+- Limitations  
 The free in-browser model is about 24 points less accurate than BART on top-3. The dataset is small and began as an LLM draft, and it hasn't been reviewed by mental-health professionals. My next steps are redesigning the labels, collecting more human-written examples, and hosting the full model.
 
 [Read the full research report](https://github.com/catapplesofa/emotiondecoder/blob/main/eval/REPORT.md)
