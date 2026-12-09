@@ -28,7 +28,7 @@ The team: Zoe L., Hari Kishan M., Devin D., Mavi P., Ganatra, and me.
 ## My Role
 I came up with the project's core idea: using large-scale data to uncover the hidden emotions behind a behavior. I then built the behavior-analysis MVP end to end. I coded the model pipeline and vibe coded the web page.
 
-After the showcase, I continued on my own: I turned the prototype into a working, tested MVP, then ran an independent study of how accurate it really is and why it fails.
+After the showcase, I continued on my own: I turned the prototype into a working, tested MVP, then ran an independent study of how accurate it is and why it fails.
 
 ## Highlights
 - Finding the right model  
@@ -50,28 +50,28 @@ The team's second MVP classifies emotional state from biometric sensor data (WES
 I turned the prototype into an app anyone can use, with tests and automatic deployment.
 - Reliable backend  
 I hardened the FastAPI service: the model loads in the background behind a health check, and requests get time limits, a cap on concurrent analyses, clear error messages and restricted cross-origin access. The text people type is never logged.
-- Free, private public site  
-Hosting BART needs a server with about 3 GB of memory running around the clock, and free hosting no longer covers it. So the public site runs a smaller zero-shot model (DeBERTa-v3-xsmall, 8-bit) in the visitor's browser with transformers.js. It costs nothing, and the text never leaves the device. The trade-off is accuracy, which I measured later.
+- Private in-browser model in a public site  
+Hosting BART needs a server with about 3 GB of memory running 24/7, and free hosting no longer covers it. So the public site runs a smaller zero-shot model (DeBERTa-v3-xsmall, 8-bit) in the visitor's browser with transformers.js, which is free and the text never leaves the device. The trade-off is accuracy, which I measured later.
 - From insight to action  
-For the top two patterns, the app suggests a reflective question and a two-minute practice, each based on an established technique from CBT, DBT, ACT or self-compassion research, with a link to learn more. A "Did this help?" vote records only the pattern and the answer.
+For the top two patterns, the app suggests a reflective question and a two-minute practice, each based on an established technique from CBT, DBT, ACT or self-compassion research, with a link to academic papers. The "Did this help?" vote collects user feedbacks.
 - Safety first  
 Before any analysis, the text is checked for crisis language. If it's found, the app skips the analysis and shows support resources instead.
 - Tests and deployment  
 Python and JavaScript tests run on every change with GitHub Actions, using shared test cases so the browser and server versions can't drift apart. Each change to the page deploys to GitHub Pages automatically.
 
 ## Independent Research
-Next I asked: how accurate is the app, and why does it fail? Nobody had measured it.
+As a next step, I asked: how accurate is the app, and why does it fail?
 - Building an evaluation set  
 I created 208 behavior descriptions labeled with the patterns behind them, plus a labeling guide that defines each pattern and how it differs from its neighbors. They're split into a development set for choosing settings and a test set checked only once, so the results aren't tuned to the test.
 - Comparing approaches  
 I built an experiment harness that runs in a free Colab notebook. It compares random and keyword baselines, four zero-shot models, sentence embeddings and LLM prompting on the same metrics, with bootstrap confidence intervals.
-- A fix that shipped  
+- Subtracting biases
 Zero-shot models favor some labels whatever the text: BART rated *avoidance coping* highly even for "I bought groceries on the way home." Subtracting each label's usual score on everyday sentences raised BART's top-3 accuracy from 45% to 71%, with no labeled data needed. The app now uses this correction and shows a ranked top 3 instead of misleading percentages.
 - Error analysis  
-Reading every miss showed that most errors come from the labels rather than the models. A catch-all label defined by exclusion can't work for a zero-shot model, and models label the visible reaction rather than the hidden driver: "I ghosted the recruiter right after they said I was their top candidate" comes back as *withdrawal*, not *self-sabotage*.
+Reading every miss, I found that most errors come from the labels rather than the models. A catch-all label defined by exclusion can't work for a zero-shot model, and models label the visible reaction rather than the hidden driver: "I ghosted the recruiter right after they said I was their top candidate" comes back as *withdrawal*, not *self-sabotage*.
 - LLM comparison  
-An open 4B-parameter LLM (Qwen3) prompted with my labeling guide reached 54% top-1 and 76% top-3 accuracy, the best first guess of any approach. The same model with one-line definitions scored 10 points lower on top-3, so better label definitions mattered more than a bigger model.
-- Honest limits  
+An open 4B-parameter LLM (Qwen3) prompted with my labeling guide reached 54% top-1 and 76% top-3 accuracy, gaining the highest score on first guess. The same model with one-line definitions scored 10 points lower on top-3, so better label definitions mattered more than a bigger model.
+- Limitations 
 The free in-browser model is about 24 points less accurate than BART on top-3. The dataset is small and began as an LLM draft, and it hasn't been reviewed by mental-health professionals. My next steps are redesigning the labels, collecting more human-written examples, and hosting the full model.
 
 [Read the full research report](https://github.com/catapplesofa/emotiondecoder/blob/main/eval/REPORT.md)
